@@ -8,20 +8,38 @@ public class PlayerController : MonoBehaviour
     private float horizontalInput;
     private PlayerInput playerInput;
     private InputAction moveAction;
+    private InputAction jumpAction;
+    [SerializeField] private float jumpForce = 6.5f;
+    private bool jumpRequested;
+    [SerializeField] private float fallMultiplier = 2f;
     [SerializeField] private Transform orientation;
+
     private bool isGrounded;
-    private Transform GroundCheck;
-    private Vector3 GroundCheckSize;
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private Vector3 groundCheckSize;
+    [SerializeField] private LayerMask groundLayer;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         playerInput = GetComponent<PlayerInput>();
         moveAction = playerInput.actions["Move"];
+        jumpAction = playerInput.actions["Jump"];
     }
 
     void FixedUpdate()
     {
+        CheckGround();
+
+        if (jumpRequested)
+        {
+            if (isGrounded)
+            {
+              rb.AddForce (Vector3.up * jumpForce, ForceMode.Impulse);  
+            }
+            jumpRequested = false;
+        } 
+        IncreaseGravity();
         rb.linearVelocity = new Vector3(horizontalInput * speed, rb.linearVelocity.y, 0 );
     }
     void Update()
@@ -29,6 +47,11 @@ public class PlayerController : MonoBehaviour
         horizontalInput = moveAction.ReadValue<Vector2>().x;
 
         UpdateOrientation();
+
+        if (jumpAction.WasPressedThisFrame())
+        {
+            jumpRequested = true;
+        }
     }
 
     void UpdateOrientation()
@@ -43,4 +66,23 @@ public class PlayerController : MonoBehaviour
             orientation.localRotation = Quaternion.Euler(0,0,0);
         }
     }
+
+    void CheckGround()
+    {
+        isGrounded = Physics.CheckBox(
+            groundCheck.position,
+            groundCheckSize/2,
+            groundCheck.rotation,
+            groundLayer
+        );
+    }
+    // Increases the gravitational force applied to the player.
+    void IncreaseGravity()
+    {
+        if(!isGrounded && rb.linearVelocity.y < 0)
+        {
+            rb.AddForce(Physics.gravity * (fallMultiplier - 1), ForceMode.Acceleration);
+        }
+    }
+
 }
