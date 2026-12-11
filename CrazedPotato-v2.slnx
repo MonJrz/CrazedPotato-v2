@@ -1,3 +1,5 @@
 ﻿<Solution>
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="PlayMode.csproj" />
+  <Project Path="CrazedPotato.Runtime.csproj" />
+  <Project Path="EditModeTests.csproj" />
 </Solution>

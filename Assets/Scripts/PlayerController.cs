@@ -13,11 +13,15 @@ public class PlayerController : MonoBehaviour
     private bool jumpRequested;
     [SerializeField] private float fallMultiplier = 2f;
     [SerializeField] private Transform orientation;
+    private int jumpsRemaining;
+    [SerializeField] private int maxJumps = 2;
 
     private bool isGrounded;
+    private bool wasGrounded;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Vector3 groundCheckSize;
     [SerializeField] private LayerMask groundLayer;
+    
 
     void Start()
     {
@@ -25,21 +29,32 @@ public class PlayerController : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         moveAction = playerInput.actions["Move"];
         jumpAction = playerInput.actions["Jump"];
+        jumpsRemaining = Mathf.Max(1, maxJumps);
     }
 
     void FixedUpdate()
     {
         CheckGround();
 
+        //Reset jumps when the player lands on the ground
+        if(!wasGrounded && isGrounded)
+        {
+            jumpsRemaining = Mathf.Max(1, maxJumps);
+        }
+        wasGrounded = isGrounded;
+
         if (jumpRequested)
         {
-            if (isGrounded)
+            if (jumpsRemaining > 0)
             {
-              rb.AddForce (Vector3.up * jumpForce, ForceMode.Impulse);  
+                rb.linearVelocity = new Vector3 (rb.linearVelocity.x, 0, rb.linearVelocity.z);
+                rb.AddForce (Vector3.up *jumpForce, ForceMode.Impulse);
+                jumpsRemaining--;
             }
             jumpRequested = false;
         } 
         IncreaseGravity();
+        
         rb.linearVelocity = new Vector3(horizontalInput * speed, rb.linearVelocity.y, 0 );
     }
     void Update()
