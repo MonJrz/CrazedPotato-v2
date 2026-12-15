@@ -19,6 +19,12 @@ public static class PlayerTestFactory
     {
         //Get the layer index for the "Ground" layer
         int groundLayer = LayerMask.NameToLayer("Ground");
+        if (groundLayer == -1)
+        {
+            throw new InvalidOperationException(
+                "Ground layer does not exist."
+            );
+        }
         //Create ground object
         GameObject ground = GameObject.CreatePrimitive(PrimitiveType.Cube);
         //Ground properties

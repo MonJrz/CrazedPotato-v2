@@ -6,10 +6,10 @@
 |---|---|
 | Project | Crazed Potato |
 | Test Run ID | TR-MOV-001 |
-| Test Plan | TP-1: Player Movement - Test Plan |
+| Test Plan | TP-MOV-001: Player Movement - Test Plan |
 | Product Version | 1.0.0 |
 | Scene | 02-Level1 |
-| Feature | Horizontal Player Movement |
+| Feature | Player Movement |
 | Script | PlayerController |
 | Engine | Unity 6 |
 | Test Environment | Unity 6 - Windows |
@@ -20,7 +20,7 @@
 
 ## 2. Test Objective
 
-Verify horizontal player movement, visual orientation, Z-axis restriction, gravity and ground collision behavior.
+Verify horizontal player movement, visual orientation after stopping, Z-axis movement restriction, gravity, and ground collision behavior.
 
 ## 3. Test Environment
 
@@ -29,13 +29,15 @@ Verify horizontal player movement, visual orientation, Z-axis restriction, gravi
 - Physics Component: Rigidbody.
 - Temporary visual representation: 2D Sprite.
 - Movement Axes: X (horizontal), Y (vertical), Z (depth).
+- Ground Layer configuration.
+- Scene: 02-Level1.
 
 ## 4. Test Execution Summary
 
 | Metric | Result |
 |---|---:|
-| Total Test Cases | 7 |
-| Passed | 7 |
+| Total Test Cases | 4 |
+| Passed | 4 |
 | Failed | 0 |
 | Blocked | 0 |
 | Not Executed | 0 |
@@ -45,17 +47,20 @@ Verify horizontal player movement, visual orientation, Z-axis restriction, gravi
 
 | Test Case ID | Test Case / Description | Expected Result | Actual Result | Status |
 |---|---|---|---|---|
-| TC-MOV-001 | Horizontal Player Movement - Press D or Right Arrow | Player moves right. | Player moves correctly to the right. | PASSED |
-| TC-MOV-002 | Press A or Left Arrow | Player moves left. | Player moves correctly to the left. | PASSED |
-| TC-MOV-003 | Restrict Player Movement Along the Z-Axis | Player remains restricted to the X-axis. | Player movement remained restricted to the X-axis. | PASSED |
-| TC-MOV-004 | Release Movement Key | Player stops immediately. | Player stops correctly. | PASSED |
-| TC-MOV-005 | Maintain Right-Facing Orientation After Stopping | Orientation remains right-facing. | Right-facing orientation is maintained. | PASSED |
-| TC-MOV-006 | Maintain Left-Facing Orientation After Stopping | Orientation remains left-facing. | Left-facing orientation is maintained. | PASSED |
-| TC-MOV-007 | Verify Gravity and Ground Collision | Player interacts correctly with gravity and ground collision. | Gravity and ground collision behaved correctly. | PASSED |
+| TC-MOV-001 | Horizontal Player Movement | Player moves horizontally in both directions according to the input. | Player moved correctly to the right and left. | PASSED |
+| TC-MOV-002 | Maintain Facing Orientation After Stopping | Player maintains the last facing direction after movement input is released. | Player maintained the correct facing orientation after stopping in both directions. | PASSED |
+| TC-MOV-003 | Restrict Player Movement Along the Z-Axis | Player remains restricted to the X-axis and does not move along the Z-axis. | Player movement remained restricted to the X-axis. | PASSED |
+| TC-MOV-007 | Verify Gravity and Ground Collision | Gravity affects the player, and ground collision prevents the player from falling through the ground. | Gravity and ground collision behaved correctly. | PASSED |
 
 ## 6. Execution Observations
 
-The player demonstrated the expected horizontal movement, stopped correctly after movement input was released, maintained the correct facing orientation, remained restricted to the X-axis, and interacted correctly with gravity and ground collision.
+The player demonstrated the expected horizontal movement in both directions.
+
+The player's visual orientation was maintained correctly after movement input was released.
+
+Movement remained restricted to the X-axis, and no unintended movement along the Z-axis was observed.
+
+Gravity and ground collision behaved as expected.
 
 No defects were identified during this test execution.
 
@@ -63,7 +68,7 @@ A temporary Sprite is being used to verify visual orientation changes. The Orien
 
 ## 7. Conclusion
 
-The Player Movement functionality passed all executed test cases.
+The Player Movement functionality passed all four executed test cases.
 
 Based on the results obtained, the tested functionality meets the defined acceptance criteria for this test cycle.
 
@@ -74,10 +79,13 @@ Based on the results obtained, the tested functionality meets the defined accept
 Pending evidence:
 
 - Screenshot of the Player hierarchy.
-- Screenshot of Rigidbody.
+- Screenshot of Rigidbody configuration.
+- Evidence of horizontal movement and orientation behavior.
+- Evidence of gravity and ground collision behavior.
 
 ## 9. References
 
-- Test Plan: TP-1 - Player Movement
-- Test Run: TR-MOV-001
-- Test Management Tool: Kiwi TCMS
+- Test Plan: TP-MOV-001 - Player Movement.
+- Test Run: TR-MOV-001.
+- Requirement: REQ-MOV-001 - Player Movement.
+- Test Management Tool: Kiwi TCMS.
